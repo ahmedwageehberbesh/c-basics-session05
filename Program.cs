@@ -1,0 +1,119 @@
+﻿using Microsoft.VisualBasic;
+using System.Drawing;
+
+namespace Session05_Assignment
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            #region Question 1 
+             //Add a private string password = "secret"; field to a Book class. Try to print it from Main
+             // (outside the class). What happens, and why?
+             Book book = new Book();
+            //Console.WriteLine(Book.password);
+            //The above line will give an error because the password field is private and cannot be accessed from outside the Book class.
+            Console.WriteLine("=".PadRight(30, '='));
+
+            #endregion
+
+            #region Question 2
+            //Add an internal int copiesInStock = 5; field to Book. Print it from Main. Does it compile?
+            // Why ?
+
+            Console.WriteLine("Copies in stock: " + book.copiesInStock);
+            Console.WriteLine("=".PadRight(30, '='));
+
+            //Yes, it compiles because the copiesInStock field is internal and can be accessed from the same assembly (Session05_Assignment).
+
+            #endregion
+            #region Question 3 
+            // Add a public string Title; field to Book. Set it and print it from Main.
+
+            book.Title = "C# Programming";
+
+            Console.WriteLine("Title: " + book.Title);
+            Console.WriteLine("=".PadRight(30, '='));
+
+            #endregion
+
+            #region Question  4
+
+            //Declare an enum Genre { Fiction, NonFiction, Science }. Add a Genre property to Book,
+            // assign it Genre.Science, and print it.
+
+            book.Genre = Genre.Science;
+            Console.WriteLine("Genre: " + book.Genre);
+            Console.WriteLine("=".PadRight(30, '='));
+
+            #endregion
+
+            #region Question 5 
+
+            // Using the Genre enum above, print the underlying int value of
+            // Genre.Fiction, Genre.NonFiction, and Genre.Science by casting each to int.
+            Console.WriteLine("Underlying int value of Genre.Fiction: " + (int)Genre.Fiction); //Print => 0 it is the default value of the first enum member
+            Console.WriteLine("Underlying int value of Genre.NonFiction: " + (int)Genre.NonFiction); //Print => 1 it is the default value of the second enum membe
+            Console.WriteLine("Underlying int value of Genre.Science: " + (int)Genre.Science); //Print => 2 it is the default value of the third enum member Console.WriteLine("=".PadRight(30, '='));
+            Console.WriteLine("=".PadRight(30, '='));
+
+            #endregion
+
+            #region Question 6
+
+            //Given int genreNumber = 1;, cast it into a Genre value and print the result.
+            int genreNumber = 1;
+            Genre genre = (Genre)genreNumber;
+            bool isValid = Enum.IsDefined<Genre>(genre);
+            if (isValid)
+            {
+                Console.WriteLine("Casted Genre: " + genre);
+            }
+            else
+            {
+                Console.WriteLine("Invalid genre number.");
+            }
+            Console.WriteLine("=".PadRight(30, '='));
+
+            #endregion
+
+            #region Question 7
+
+            //Given Genre genre = Genre.Fiction;, convert it into a string using ToString() and print it.
+            genre = Genre.Fiction;
+            Console.WriteLine("Genre as string: " + genre.ToString());
+            Console.WriteLine("=".PadRight(30, '='));
+
+            #endregion
+
+            #region Question 8
+            //Given string genreText = "Science";, convert it into a Genre value using Enum.Parse() and
+            //print the result.
+            string genreText = "Science";
+            Genre parsedGenre = (Genre)Enum.Parse(typeof(Genre), genreText);
+            Console.WriteLine("Parsed Genre: " + parsedGenre);
+            Console.WriteLine("=".PadRight(30, '='));
+
+            #endregion
+
+            #region Question 9
+
+            //Given string genreText = "Mystery"; (not a valid Genre value), use Enum.TryParse() to
+            //attempt the conversion.Print "Unknown genre" if it fails.
+            genreText = "Mystery";
+
+            bool success = Enum.TryParse(genreText, out Genre result);
+            if (success)
+            {
+                Console.WriteLine("Parsed Genre: " + result);
+            }
+            else
+            {
+                Console.WriteLine("Unknown genre");
+            }
+            Console.WriteLine("=".PadRight(30, '='));
+
+            #endregion
+        }
+    }
+}
